@@ -32,6 +32,11 @@ LABEL org.opencontainers.image.title="geocoder" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}"
 
+# Pick up the Debian security fixes published since the base image was built (the release workflow's Trivy scan fails otherwise)
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 # the code is owned by root and read-only for the service; only /data is writable
 RUN useradd --system --uid 10001 --no-create-home geocoder \
     && mkdir /data && chown geocoder /data
