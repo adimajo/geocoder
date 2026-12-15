@@ -10,7 +10,7 @@ geocoder modules and API
 """
 from geocoder.geocoding import search
 
-__version__ = "2.1.23"
+__version__ = "3.0.0"
 
 find = search.position
 near = search.reverse
